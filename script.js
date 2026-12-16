@@ -25,7 +25,6 @@ const translations = {
     turkish: "Turkish",
     russian: "Russian",
     ukrainian: "Ukrainian",
-    spanish: "Spanish",
     usd: "USD Dollar",
     eur: "EUR Euro",
     bgn: "BGN Lev"
@@ -49,7 +48,6 @@ const translations = {
     turkish: "Турски",
     russian: "Руски",
     ukrainian: "Украински",
-    spanish: "Испански",
     usd: "USD долар",
     eur: "EUR евро",
     bgn: "BGN лев"
@@ -73,7 +71,6 @@ const translations = {
     turkish: "Türkçe",
     russian: "Rusça",
     ukrainian: "Ukraynaca",
-    spanish: "İspanyolca",
     usd: "USD Dolar",
     eur: "EUR Euro",
     bgn: "BGN Leva"
@@ -97,7 +94,6 @@ const translations = {
     turkish: "Турецкий",
     russian: "Русский",
     ukrainian: "Украинский",
-    spanish: "Испанский",
     usd: "Доллар США",
     eur: "Евро",
     bgn: "Болгарский лев"
@@ -121,7 +117,6 @@ const translations = {
     turkish: "Турецька",
     russian: "Російська",
     ukrainian: "Українська",
-    spanish: "Іспанська",
     usd: "Долар США",
     eur: "Євро",
 <<<<<<< HEAD
@@ -129,6 +124,7 @@ const translations = {
 =======
     bgn: "Болгарський лев",
     try: "Турецька ліра"
+<<<<<<< HEAD
   },
   es: {
     language: "Idioma",
@@ -155,6 +151,8 @@ const translations = {
     bgn: "Lev búlgaro",
     try: "Lira turca"
 >>>>>>> 3b5098c56033a70afc2a50ec8d26f8a43eb99fb8
+=======
+>>>>>>> parent of 78f5d6a (implement spanish language)
   }
 };
 
@@ -188,8 +186,7 @@ const formatNumber = (value) => {
     bg: "bg-BG",
     tr: "tr-TR",
     ru: "ru-RU",
-    uk: "uk-UA",
-    es: "es-ES"
+    uk: "uk-UA"
   };
   const locale = locales[currentLanguage] || "en-US";
   return new Intl.NumberFormat(locale, {
