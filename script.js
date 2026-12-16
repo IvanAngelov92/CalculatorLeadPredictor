@@ -22,6 +22,7 @@ const translations = {
     month: "Month",
     english: "English",
     bulgarian: "Bulgarian",
+    turkish: "Turkish",
     usd: "USD Dollar",
     eur: "EUR Euro",
     bgn: "BGN Lev"
@@ -42,9 +43,31 @@ const translations = {
     month: "Месец",
     english: "Английски",
     bulgarian: "Български",
+    turkish: "Турски",
     usd: "USD долар",
     eur: "EUR евро",
     bgn: "BGN лев"
+  },
+  tr: {
+    language: "Dil",
+    currency: "Para Birimi",
+    campaignStart: "Kampanya Başlangıcı",
+    campaignEnd: "Kampanya Bitişi",
+    totalRevenue: "Toplam Gelir",
+    avgOrderValue: "Ortalama Sipariş Tutarı",
+    people: "kişi",
+    prospects: "Adaylar",
+    leads: "Potansiyel Müşteriler",
+    customers: "Müşteriler",
+    leadResponseRate: "Potansiyel Müşteri Yanıt Oranı",
+    prospectResponseRate: "Aday Yanıt Oranı",
+    month: "Ay",
+    english: "İngilizce",
+    bulgarian: "Bulgarca",
+    turkish: "Türkçe",
+    usd: "USD Dolar",
+    eur: "EUR Euro",
+    bgn: "BGN Leva"
   }
 };
 
@@ -73,7 +96,8 @@ function applyLanguage(language) {
 
 const formatNumber = (value) => {
   if (!Number.isFinite(value)) return "0";
-  return new Intl.NumberFormat(currentLanguage === "bg" ? "bg-BG" : "en-US", {
+  const locale = currentLanguage === "bg" ? "bg-BG" : currentLanguage === "tr" ? "tr-TR" : "en-US";
+  return new Intl.NumberFormat(locale, {
     maximumFractionDigits: value < 100 ? 1 : 0
   }).format(value);
 };
