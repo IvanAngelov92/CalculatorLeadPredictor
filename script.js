@@ -23,6 +23,8 @@ const translations = {
     english: "English",
     bulgarian: "Bulgarian",
     turkish: "Turkish",
+    greek: "Greek",
+    romanian: "Romanian",
     usd: "USD Dollar",
     eur: "EUR Euro",
     bgn: "BGN Lev"
@@ -44,6 +46,8 @@ const translations = {
     english: "Английски",
     bulgarian: "Български",
     turkish: "Турски",
+    greek: "Гръцки",
+    romanian: "Румънски",
     usd: "USD долар",
     eur: "EUR евро",
     bgn: "BGN лев"
@@ -65,9 +69,57 @@ const translations = {
     english: "İngilizce",
     bulgarian: "Bulgarca",
     turkish: "Türkçe",
+    greek: "Yunanca",
+    romanian: "Rumence",
     usd: "USD Dolar",
     eur: "EUR Euro",
     bgn: "BGN Leva"
+  },
+  el: {
+    language: "Γλώσσα",
+    currency: "Νόμισμα",
+    campaignStart: "Έναρξη καμπάνιας",
+    campaignEnd: "Λήξη καμπάνιας",
+    totalRevenue: "Συνολικά έσοδα",
+    avgOrderValue: "Μέση αξία παραγγελίας",
+    people: "άνθρωποι",
+    prospects: "Επαφές",
+    leads: "Πιθανές ευκαιρίες",
+    customers: "Πελάτες",
+    leadResponseRate: "Ποσοστό απόκρισης πιθανών πελατών",
+    prospectResponseRate: "Ποσοστό απόκρισης επαφών",
+    month: "Μήνας",
+    english: "Αγγλικά",
+    bulgarian: "Βουλγαρικά",
+    turkish: "Τουρκικά",
+    greek: "Ελληνικά",
+    romanian: "Ρουμανικά",
+    usd: "Δολάριο USD",
+    eur: "Ευρώ EUR",
+    bgn: "Λεβ BGN"
+  },
+  ro: {
+    language: "Limbă",
+    currency: "Monedă",
+    campaignStart: "Începutul campaniei",
+    campaignEnd: "Sfârșitul campaniei",
+    totalRevenue: "Venit total",
+    avgOrderValue: "Valoarea medie a comenzii",
+    people: "persoane",
+    prospects: "Prospecți",
+    leads: "Lead-uri potențiale",
+    customers: "Clienți",
+    leadResponseRate: "Rata de răspuns a lead-urilor",
+    prospectResponseRate: "Rata de răspuns a prospecților",
+    month: "Luna",
+    english: "Engleză",
+    bulgarian: "Bulgară",
+    turkish: "Turcă",
+    greek: "Greacă",
+    romanian: "Română",
+    usd: "Dolar USD",
+    eur: "Euro EUR",
+    bgn: "Leva BGN"
   }
 };
 
@@ -96,7 +148,14 @@ function applyLanguage(language) {
 
 const formatNumber = (value) => {
   if (!Number.isFinite(value)) return "0";
-  const locale = currentLanguage === "bg" ? "bg-BG" : currentLanguage === "tr" ? "tr-TR" : "en-US";
+  const locales = {
+    en: "en-US",
+    bg: "bg-BG",
+    tr: "tr-TR",
+    el: "el-GR",
+    ro: "ro-RO"
+  };
+  const locale = locales[currentLanguage] || "en-US";
   return new Intl.NumberFormat(locale, {
     maximumFractionDigits: value < 100 ? 1 : 0
   }).format(value);
