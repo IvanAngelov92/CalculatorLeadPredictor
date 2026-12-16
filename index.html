@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeadPredictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 4 4 5 4-5h-2.2L12 9.4 10.2 7H8Zm-1 11h10v-2H7v2Z"/></svg>
+        </span>
+        <span>LeadPredictor</span>
+      </div>
+
+      <div class="controls">
+        <label class="field-label" for="language" data-i18n="language">Language</label>
+        <div class="select-wrap">
+          <select id="language">
+            <option value="en" data-i18n-option="english">English</option>
+            <option value="bg" data-i18n-option="bulgarian">Bulgarian</option>
+          </select>
+        </div>
+
+        <label class="field-label" for="currency" data-i18n="currency">Currency</label>
+        <div class="select-wrap">
+          <select id="currency">
+            <option value="$" data-i18n-option="usd">USD Dollar</option>
+            <option value="€" data-i18n-option="eur">EUR Euro</option>
+            <option value="лв." data-i18n-option="bgn">BGN Lev</option>
+          </select>
+        </div>
+
+        <label class="field-label" for="campaignStart" data-i18n="campaignStart">Campaign Start</label>
+        <input id="campaignStart" type="date" value="2026-05-08">
+
+        <label class="field-label" for="campaignEnd" data-i18n="campaignEnd">Campaign End</label>
+        <input id="campaignEnd" type="date" value="2026-11-04">
+
+        <div class="metrics-inputs">
+          <label class="field-label" for="revenue" data-i18n="totalRevenue">Total Revenue</label>
+          <div class="input-with-symbol">
+            <span class="symbol">$</span>
+            <input id="revenue" type="number" min="0" step="100" value="10000">
+          </div>
+
+          <label class="field-label" for="orderValue" data-i18n="avgOrderValue">Avg. Order Value</label>
+          <div class="input-with-symbol">
+            <span class="symbol">$</span>
+            <input id="orderValue" type="number" min="0.01" step="10" value="1000">
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <div class="top-grid">
+        <section class="chart-card" aria-label="Lead funnel chart">
+          <div class="chart" id="chart">
+            <div class="chart-y-label" data-i18n="people">people</div>
+            <div class="chart-grid"></div>
+            <div class="bars" id="bars"></div>
+            <div class="chart-x-axis">
+              <span data-i18n-chart="0">0 people</span>
+              <span data-i18n-chart="20">20 people</span>
+              <span data-i18n-chart="40">40 people</span>
+              <span data-i18n-chart="60">60 people</span>
+              <span data-i18n-chart="80">80 people</span>
+              <span data-i18n-chart="100">100 people</span>
+              <span data-i18n-chart="120">120 people</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="result-column" aria-label="Calculated results">
+          <article class="result-card prospect-card">
+            <div class="result-heading">
+              <div class="result-title">
+                <span class="result-icon">
+                  <svg viewBox="0 0 24 24"><path d="M4 7h16v12H4V7Zm2-3h12v2H6V4Zm2 6v2h8v-2H8Z"/></svg>
+                </span>
+                <span data-i18n="prospects">Prospects</span>
+              </div>
+              <span class="rate" id="prospectRate">100%</span>
+            </div>
+            <strong class="result-number" id="prospects">125</strong>
+            <div class="progress"><span id="prospectProgress"></span></div>
+          </article>
+
+          <article class="result-card lead-card">
+            <div class="result-heading">
+              <div class="result-title">
+                <span class="result-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8v-1a7 7 0 0 1 14 0v1H5Z"/></svg>
+                </span>
+                <span data-i18n="leads">Leads</span>
+              </div>
+              <span class="rate" id="leadRate">20%</span>
+            </div>
+            <strong class="result-number" id="leads">25</strong>
+            <div class="progress"><span id="leadProgress"></span></div>
+          </article>
+
+          <article class="result-card customer-card">
+            <div class="result-heading">
+              <div class="result-title">
+                <span class="result-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8v-1a7 7 0 0 1 14 0v1H5Z"/></svg>
+                </span>
+                <span data-i18n="customers">Customers</span>
+              </div>
+              <span class="rate" id="customerRate">8%</span>
+            </div>
+            <strong class="result-number" id="customers">10</strong>
+            <div class="progress"><span id="customerProgress"></span></div>
+          </article>
+        </section>
+      </div>
+
+      <div class="slider-grid">
+        <div class="slider-block">
+          <label class="slider-label" for="leadResponse" data-i18n="leadResponseRate">Lead Response Rate</label>
+          <div class="range-wrap">
+            <input id="leadResponse" type="range" min="1" max="100" value="40">
+            <output id="leadResponseOutput">40.00%</output>
+          </div>
+        </div>
+
+        <div class="slider-block">
+          <label class="slider-label" for="prospectResponse" data-i18n="prospectResponseRate">Prospect Response Rate</label>
+          <div class="range-wrap">
+            <input id="prospectResponse" type="range" min="1" max="100" value="20">
+            <output id="prospectResponseOutput">20.00%</output>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
