@@ -24,6 +24,7 @@ const translations = {
     bulgarian: "Bulgarian",
     turkish: "Turkish",
     greek: "Greek",
+    romanian: "Romanian",
     usd: "USD Dollar",
     eur: "EUR Euro",
     bgn: "BGN Lev"
@@ -46,6 +47,7 @@ const translations = {
     bulgarian: "Български",
     turkish: "Турски",
     greek: "Гръцки",
+    romanian: "Румънски",
     usd: "USD долар",
     eur: "EUR евро",
     bgn: "BGN лев"
@@ -68,6 +70,7 @@ const translations = {
     bulgarian: "Bulgarca",
     turkish: "Türkçe",
     greek: "Yunanca",
+    romanian: "Rumence",
     usd: "USD Dolar",
     eur: "EUR Euro",
     bgn: "BGN Leva"
@@ -90,9 +93,33 @@ const translations = {
     bulgarian: "Βουλγαρικά",
     turkish: "Τουρκικά",
     greek: "Ελληνικά",
+    romanian: "Ρουμανικά",
     usd: "Δολάριο USD",
     eur: "Ευρώ EUR",
     bgn: "Λεβ BGN"
+  },
+  ro: {
+    language: "Limbă",
+    currency: "Monedă",
+    campaignStart: "Începutul campaniei",
+    campaignEnd: "Sfârșitul campaniei",
+    totalRevenue: "Venit total",
+    avgOrderValue: "Valoarea medie a comenzii",
+    people: "persoane",
+    prospects: "Prospecți",
+    leads: "Lead-uri potențiale",
+    customers: "Clienți",
+    leadResponseRate: "Rata de răspuns a lead-urilor",
+    prospectResponseRate: "Rata de răspuns a prospecților",
+    month: "Luna",
+    english: "Engleză",
+    bulgarian: "Bulgară",
+    turkish: "Turcă",
+    greek: "Greacă",
+    romanian: "Română",
+    usd: "Dolar USD",
+    eur: "Euro EUR",
+    bgn: "Leva BGN"
   }
 };
 
@@ -125,7 +152,8 @@ const formatNumber = (value) => {
     en: "en-US",
     bg: "bg-BG",
     tr: "tr-TR",
-    el: "el-GR"
+    el: "el-GR",
+    ro: "ro-RO"
   };
   const locale = locales[currentLanguage] || "en-US";
   return new Intl.NumberFormat(locale, {
