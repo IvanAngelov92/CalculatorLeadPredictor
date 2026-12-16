@@ -23,6 +23,7 @@ const translations = {
     english: "English",
     bulgarian: "Bulgarian",
     turkish: "Turkish",
+    greek: "Greek",
     usd: "USD Dollar",
     eur: "EUR Euro",
     bgn: "BGN Lev"
@@ -44,6 +45,7 @@ const translations = {
     english: "Английски",
     bulgarian: "Български",
     turkish: "Турски",
+    greek: "Гръцки",
     usd: "USD долар",
     eur: "EUR евро",
     bgn: "BGN лев"
@@ -65,9 +67,32 @@ const translations = {
     english: "İngilizce",
     bulgarian: "Bulgarca",
     turkish: "Türkçe",
+    greek: "Yunanca",
     usd: "USD Dolar",
     eur: "EUR Euro",
     bgn: "BGN Leva"
+  },
+  el: {
+    language: "Γλώσσα",
+    currency: "Νόμισμα",
+    campaignStart: "Έναρξη καμπάνιας",
+    campaignEnd: "Λήξη καμπάνιας",
+    totalRevenue: "Συνολικά έσοδα",
+    avgOrderValue: "Μέση αξία παραγγελίας",
+    people: "άνθρωποι",
+    prospects: "Επαφές",
+    leads: "Πιθανοί πελάτες",
+    customers: "Πελάτες",
+    leadResponseRate: "Ποσοστό απάντησης πιθανών πελατών",
+    prospectResponseRate: "Ποσοστό απάντησης επαφών",
+    month: "Μήνας",
+    english: "Αγγλικά",
+    bulgarian: "Βουλγαρικά",
+    turkish: "Τουρκικά",
+    greek: "Ελληνικά",
+    usd: "Δολάριο USD",
+    eur: "Ευρώ EUR",
+    bgn: "Λεβ BGN"
   }
 };
 
@@ -96,7 +121,13 @@ function applyLanguage(language) {
 
 const formatNumber = (value) => {
   if (!Number.isFinite(value)) return "0";
-  const locale = currentLanguage === "bg" ? "bg-BG" : currentLanguage === "tr" ? "tr-TR" : "en-US";
+  const locales = {
+    en: "en-US",
+    bg: "bg-BG",
+    tr: "tr-TR",
+    el: "el-GR"
+  };
+  const locale = locales[currentLanguage] || "en-US";
   return new Intl.NumberFormat(locale, {
     maximumFractionDigits: value < 100 ? 1 : 0
   }).format(value);
