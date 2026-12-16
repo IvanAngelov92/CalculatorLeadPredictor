@@ -24,6 +24,7 @@ const translations = {
     bulgarian: "Bulgarian",
     turkish: "Turkish",
     russian: "Russian",
+    ukrainian: "Ukrainian",
     usd: "USD Dollar",
     eur: "EUR Euro",
     bgn: "BGN Lev"
@@ -46,6 +47,7 @@ const translations = {
     bulgarian: "Български",
     turkish: "Турски",
     russian: "Руски",
+    ukrainian: "Украински",
     usd: "USD долар",
     eur: "EUR евро",
     bgn: "BGN лев"
@@ -68,6 +70,7 @@ const translations = {
     bulgarian: "Bulgarca",
     turkish: "Türkçe",
     russian: "Rusça",
+    ukrainian: "Ukraynaca",
     usd: "USD Dolar",
     eur: "EUR Euro",
     bgn: "BGN Leva"
@@ -90,9 +93,33 @@ const translations = {
     bulgarian: "Болгарский",
     turkish: "Турецкий",
     russian: "Русский",
+    ukrainian: "Украинский",
     usd: "Доллар США",
     eur: "Евро",
     bgn: "Болгарский лев"
+  },
+  uk: {
+    language: "Мова",
+    currency: "Валюта",
+    campaignStart: "Початок кампанії",
+    campaignEnd: "Кінець кампанії",
+    totalRevenue: "Загальна виручка",
+    avgOrderValue: "Середній чек",
+    people: "людей",
+    prospects: "Контакти",
+    leads: "Потенційні клієнти",
+    customers: "Клієнти",
+    leadResponseRate: "Відсоток відповідей потенційних клієнтів",
+    prospectResponseRate: "Відсоток відповідей контактів",
+    month: "Місяць",
+    english: "Англійська",
+    bulgarian: "Болгарська",
+    turkish: "Турецька",
+    russian: "Російська",
+    ukrainian: "Українська",
+    usd: "Долар США",
+    eur: "Євро",
+    bgn: "Болгарський лев"
   }
 };
 
@@ -125,7 +152,8 @@ const formatNumber = (value) => {
     en: "en-US",
     bg: "bg-BG",
     tr: "tr-TR",
-    ru: "ru-RU"
+    ru: "ru-RU",
+    uk: "uk-UA"
   };
   const locale = locales[currentLanguage] || "en-US";
   return new Intl.NumberFormat(locale, {
