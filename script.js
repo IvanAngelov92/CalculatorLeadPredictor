@@ -25,6 +25,7 @@ const translations = {
     turkish: "Turkish",
     russian: "Russian",
     ukrainian: "Ukrainian",
+    spanish: "Spanish",
     usd: "USD Dollar",
     eur: "EUR Euro",
     bgn: "BGN Lev"
@@ -48,6 +49,7 @@ const translations = {
     turkish: "Турски",
     russian: "Руски",
     ukrainian: "Украински",
+    spanish: "Испански",
     usd: "USD долар",
     eur: "EUR евро",
     bgn: "BGN лев"
@@ -71,6 +73,7 @@ const translations = {
     turkish: "Türkçe",
     russian: "Rusça",
     ukrainian: "Ukraynaca",
+    spanish: "İspanyolca",
     usd: "USD Dolar",
     eur: "EUR Euro",
     bgn: "BGN Leva"
@@ -94,6 +97,7 @@ const translations = {
     turkish: "Турецкий",
     russian: "Русский",
     ukrainian: "Украинский",
+    spanish: "Испанский",
     usd: "Доллар США",
     eur: "Евро",
     bgn: "Болгарский лев"
@@ -117,9 +121,40 @@ const translations = {
     turkish: "Турецька",
     russian: "Російська",
     ukrainian: "Українська",
+    spanish: "Іспанська",
     usd: "Долар США",
     eur: "Євро",
+<<<<<<< HEAD
     bgn: "Болгарський лев"
+=======
+    bgn: "Болгарський лев",
+    try: "Турецька ліра"
+  },
+  es: {
+    language: "Idioma",
+    currency: "Moneda",
+    campaignStart: "Inicio de la campaña",
+    campaignEnd: "Fin de la campaña",
+    totalRevenue: "Ingresos totales",
+    avgOrderValue: "Valor medio del pedido",
+    people: "personas",
+    prospects: "Prospectos",
+    leads: "Clientes potenciales",
+    customers: "Clientes",
+    leadResponseRate: "Tasa de respuesta de clientes potenciales",
+    prospectResponseRate: "Tasa de respuesta de prospectos",
+    month: "Mes",
+    english: "Inglés",
+    bulgarian: "Búlgaro",
+    turkish: "Turco",
+    russian: "Ruso",
+    ukrainian: "Ucraniano",
+    spanish: "Español",
+    usd: "Dólar estadounidense",
+    eur: "Euro",
+    bgn: "Lev búlgaro",
+    try: "Lira turca"
+>>>>>>> 3b5098c56033a70afc2a50ec8d26f8a43eb99fb8
   }
 };
 
@@ -153,7 +188,8 @@ const formatNumber = (value) => {
     bg: "bg-BG",
     tr: "tr-TR",
     ru: "ru-RU",
-    uk: "uk-UA"
+    uk: "uk-UA",
+    es: "es-ES"
   };
   const locale = locales[currentLanguage] || "en-US";
   return new Intl.NumberFormat(locale, {
