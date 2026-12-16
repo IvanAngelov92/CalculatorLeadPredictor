@@ -27,7 +27,8 @@ const translations = {
     ukrainian: "Ukrainian",
     usd: "USD Dollar",
     eur: "EUR Euro",
-    bgn: "BGN Lev"
+    bgn: "BGN Lev",
+    try: "Turkish Lira"
   },
   bg: {
     language: "Език",
@@ -50,7 +51,8 @@ const translations = {
     ukrainian: "Украински",
     usd: "USD долар",
     eur: "EUR евро",
-    bgn: "BGN лев"
+    bgn: "BGN лев",
+    try: "Турска лира"
   },
   tr: {
     language: "Dil",
@@ -73,7 +75,8 @@ const translations = {
     ukrainian: "Ukraynaca",
     usd: "USD Dolar",
     eur: "EUR Euro",
-    bgn: "BGN Leva"
+    bgn: "BGN Leva",
+    try: "Türk Lirası"
   },
   ru: {
     language: "Язык",
@@ -96,7 +99,8 @@ const translations = {
     ukrainian: "Украинский",
     usd: "Доллар США",
     eur: "Евро",
-    bgn: "Болгарский лев"
+    bgn: "Болгарский лев",
+    try: "Турецкая лира"
   },
   uk: {
     language: "Мова",
@@ -119,7 +123,8 @@ const translations = {
     ukrainian: "Українська",
     usd: "Долар США",
     eur: "Євро",
-    bgn: "Болгарський лев"
+    bgn: "Болгарський лев",
+    try: "Турецька ліра"
   }
 };
 
